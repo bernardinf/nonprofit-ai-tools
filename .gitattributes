@@ -1,0 +1,6 @@
+# Text is stored with LF line endings, except the Windows batch file, which
+# cmd.exe reads most safely with CRLF.
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.pdf binary
+*.zip binary
