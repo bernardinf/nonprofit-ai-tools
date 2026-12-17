@@ -1,0 +1,485 @@
+{
+  "name": "00 Support bots: set up tables and demo data",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Set-up\nRun this once (Execute workflow). It creates the `sc_` data tables the bots use and loads the demo data: knowledge articles, orders, accounts and the like.\n\nRun it again to put the demo data back to its starting state. Chat logs, handoffs, tickets and leads are not touched.",
+        "height": 210,
+        "width": 460
+      },
+      "name": "About this workflow",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -220
+      ]
+    },
+    {
+      "parameters": {},
+      "name": "Run by hand",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "support-bots-setup",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "name": "Run from the build tools",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        320
+      ],
+      "webhookId": "8faffb13-5f51-5af6-9870-f2da6bde12bf"
+    },
+    {
+      "parameters": {
+        "resource": "table",
+        "operation": "create",
+        "tableName": "sc_turns",
+        "columns": {
+          "column": [
+            {
+              "name": "bot",
+              "type": "string"
+            },
+            {
+              "name": "session_id",
+              "type": "string"
+            },
+            {
+              "name": "channel",
+              "type": "string"
+            },
+            {
+              "name": "user_text",
+              "type": "string"
+            },
+            {
+              "name": "reply",
+              "type": "string"
+            },
+            {
+              "name": "status",
+              "type": "string"
+            },
+            {
+              "name": "action",
+              "type": "string"
+            },
+            {
+              "name": "language",
+              "type": "string"
+            },
+            {
+              "name": "state",
+              "type": "string"
+            },
+            {
+              "name": "detail",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "createIfNotExists": true
+        }
+      },
+      "name": "Create sc_turns",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        240,
+        120
+      ],
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "resource": "table",
+        "operation": "create",
+        "tableName": "sc_handoffs",
+        "columns": {
+          "column": [
+            {
+              "name": "bot",
+              "type": "string"
+            },
+            {
+              "name": "session_id",
+              "type": "string"
+            },
+            {
+              "name": "channel",
+              "type": "string"
+            },
+            {
+              "name": "reason",
+              "type": "string"
+            },
+            {
+              "name": "contact",
+              "type": "string"
+            },
+            {
+              "name": "summary",
+              "type": "string"
+            },
+            {
+              "name": "transcript",
+              "type": "string"
+            },
+            {
+              "name": "state",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "createIfNotExists": true
+        }
+      },
+      "name": "Create sc_handoffs",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        240,
+        290
+      ],
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "resource": "table",
+        "operation": "create",
+        "tableName": "sc_kb",
+        "columns": {
+          "column": [
+            {
+              "name": "bot",
+              "type": "string"
+            },
+            {
+              "name": "article_id",
+              "type": "string"
+            },
+            {
+              "name": "title",
+              "type": "string"
+            },
+            {
+              "name": "body",
+              "type": "string"
+            },
+            {
+              "name": "url",
+              "type": "string"
+            },
+            {
+              "name": "lang",
+              "type": "string"
+            },
+            {
+              "name": "audience",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "createIfNotExists": true
+        }
+      },
+      "name": "Create sc_kb",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        240,
+        460
+      ],
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "resource": "table",
+        "operation": "create",
+        "tableName": "sc_outbox",
+        "columns": {
+          "column": [
+            {
+              "name": "bot",
+              "type": "string"
+            },
+            {
+              "name": "channel",
+              "type": "string"
+            },
+            {
+              "name": "recipient",
+              "type": "string"
+            },
+            {
+              "name": "body",
+              "type": "string"
+            },
+            {
+              "name": "sent",
+              "type": "string"
+            },
+            {
+              "name": "detail",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "createIfNotExists": true
+        }
+      },
+      "name": "Create sc_outbox",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        240,
+        630
+      ],
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "resource": "table",
+        "operation": "create",
+        "tableName": "sc_seen",
+        "columns": {
+          "column": [
+            {
+              "name": "bot",
+              "type": "string"
+            },
+            {
+              "name": "message_id",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "createIfNotExists": true
+        }
+      },
+      "name": "Create sc_seen",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        240,
+        800
+      ],
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "deleteRows",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "sc_kb"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "bot",
+              "condition": "eq",
+              "keyValue": "leserables"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "name": "Remove old sc_kb rows of leserables (01)",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        240,
+        970
+      ],
+      "executeOnce": true,
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Demo data, written from the bot's own bot.py by build.py.\n// A value like @today-5 or @today+3 becomes a date that many days from the day set-up runs,\n// so the demo orders and bookings never go stale.\nconst today = DateTime.now().setZone('America/Toronto');\nconst fix = v => (typeof v === 'string' && /^@today([+-]\\d+)?$/.test(v)) ? today.plus({ days: Number(v.slice(6) || 0) }).toFormat('yyyy-MM-dd') : v;\nconst rows = [\n {\n  \"bot\": \"leserables\",\n  \"article_id\": \"A1\",\n  \"title\": \"Opening hours\",\n  \"body\": \"Les Érables is open Monday to Friday from 9:00 a.m. to 9:00 p.m. and on Saturday from 9:00 a.m. to 5:00 p.m. The reception desk is staffed Monday to Friday from 9:00 a.m. to 5:00 p.m. The centre is closed on Sundays and on Quebec public holidays.\",\n  \"url\": \"https://leserables.example/hours\",\n  \"lang\": \"en\",\n  \"audience\": \"all\"\n },\n {\n  \"bot\": \"leserables\",\n  \"article_id\": \"A2\",\n  \"title\": \"Membership\",\n  \"body\": \"A yearly membership costs $15 for adults and $5 for seniors 60 and over and for students. Children under 12 are members free of charge with a member parent. Members pay a reduced price for every activity. All prices are in Canadian dollars. Nobody is turned away for lack of money: ask the reception desk about a reduced fee.\",\n  \"url\": \"https://leserables.example/membership\",\n  \"lang\": \"en\",\n  \"audience\": \"all\"\n },\n {\n  \"bot\": \"leserables\",\n  \"article_id\": \"A3\",\n  \"title\": \"Drop-in activities\",\n  \"body\": \"A drop-in pass costs $8 per session for members and $12 for non-members, and can be bought at the reception desk. It gives access to one session of yoga, badminton or the pottery studio. A card of 10 drop-in passes costs $70 for members and is valid for 6 months.\",\n  \"url\": \"https://leserables.example/drop-in\",\n  \"lang\": \"en\",\n  \"audience\": \"all\"\n },\n {\n  \"bot\": \"leserables\",\n  \"article_id\": \"A4\",\n  \"title\": \"Rooms\",\n  \"body\": \"The centre has three rooms for activities and meetings: the Studio (12 people), the Salle Rivière (30 people) and the Grande salle (120 people). Community groups can book a room free of charge on weekdays before 5:00 p.m. Other groups pay $25 per hour for the Studio, $40 per hour for the Salle Rivière and $90 per hour for the Grande salle, with a 2-hour minimum. Renting the Grande salle for a full Saturday costs $1,150.\",\n  \"url\": \"https://leserables.example/rooms\",\n  \"lang\": \"en\",\n  \"audience\": \"all\"\n },\n {\n  \"bot\": \"leserables\",\n  \"article_id\": \"A5\",\n  \"title\": \"Registration and visits\",\n  \"body\": \"Registration for fall activities opens at the reception desk and online in late August. Visits of the centre run on weekdays at 10:00 a.m. and 2:00 p.m. and take about 20 minutes. Visits are booked with the reception desk by email at accueil@leserables.example.\",\n  \"url\": \"https://leserables.example/visits\",\n  \"lang\": \"en\",\n  \"audience\": \"all\"\n },\n {\n  \"bot\": \"leserables\",\n  \"article_id\": \"A6\",\n  \"title\": \"Location, bikes and parking\",\n  \"body\": \"Les Érables is at 450 rue des Érables in Montreal, a 5-minute walk from the metro. There is outdoor bike parking for 40 bikes. There is no car parking at the centre; street parking is available nearby.\",\n  \"url\": \"https://leserables.example/location\",\n  \"lang\": \"en\",\n  \"audience\": \"all\"\n },\n {\n  \"bot\": \"leserables\",\n  \"article_id\": \"A7\",\n  \"title\": \"Refunds and cancellations\",\n  \"body\": \"To cancel a registration, write to the reception desk at least 7 days before the first session for a full refund. After that, refunds are given only for medical reasons. When the centre cancels an activity, every participant is refunded within 15 business days.\",\n  \"url\": \"https://leserables.example/refunds\",\n  \"lang\": \"en\",\n  \"audience\": \"all\"\n },\n {\n  \"bot\": \"leserables\",\n  \"article_id\": \"A8\",\n  \"title\": \"Volunteering\",\n  \"body\": \"Volunteers help in the food bank, the summer day camp and at community events. Anyone 14 or older can volunteer. A police background check is required for volunteer work with children or seniors. Volunteers sign up with the reception desk.\",\n  \"url\": \"https://leserables.example/volunteer\",\n  \"lang\": \"en\",\n  \"audience\": \"all\"\n },\n {\n  \"bot\": \"leserables\",\n  \"article_id\": \"A9\",\n  \"title\": \"Food bank\",\n  \"body\": \"The food bank is open on Tuesdays and Thursdays from 1:00 p.m. to 4:00 p.m. Households living in the neighbourhood register once a year with a proof of address. There is no fee.\",\n  \"url\": \"https://leserables.example/food-bank\",\n  \"lang\": \"en\",\n  \"audience\": \"all\"\n },\n {\n  \"bot\": \"leserables\",\n  \"article_id\": \"A10\",\n  \"title\": \"Computers and printing\",\n  \"body\": \"The computer room has 8 computers with free internet, open whenever the centre is open. Each member can print 20 black-and-white pages per week at no charge. Extra pages cost $0.10 each.\",\n  \"url\": \"https://leserables.example/computers\",\n  \"lang\": \"en\",\n  \"audience\": \"all\"\n },\n {\n  \"bot\": \"leserables\",\n  \"article_id\": \"A11\",\n  \"title\": \"Accessibility and house rules\",\n  \"body\": \"The ground floor, the Grande salle and the washrooms are wheelchair accessible, and the Studio on the second floor is reached by elevator. A caregiver who comes with a person with a disability takes part in every activity free of charge. Pets are not allowed inside, except service animals.\",\n  \"url\": \"https://leserables.example/accessibility\",\n  \"lang\": \"en\",\n  \"audience\": \"all\"\n },\n {\n  \"bot\": \"leserables\",\n  \"article_id\": \"A12\",\n  \"title\": \"Contact\",\n  \"body\": \"The reception desk can be reached by email at accueil@leserables.example or by phone at 514-555-0142 during staffed hours.\",\n  \"url\": \"https://leserables.example/contact\",\n  \"lang\": \"en\",\n  \"audience\": \"all\"\n }\n];\nreturn rows.map(r => ({ json: Object.fromEntries(Object.entries(r).map(([k, v]) => [k, fix(v)])) }));"
+      },
+      "name": "Demo sc_kb rows of leserables (01)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        970
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "insert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "sc_kb"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": null,
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {}
+      },
+      "name": "Fill sc_kb for leserables (01)",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        720,
+        970
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{ json: { ok: true, loaded: {\"sc_kb:leserables\": 12} } }];"
+      },
+      "name": "Done",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        1140
+      ]
+    }
+  ],
+  "connections": {
+    "Run by hand": {
+      "main": [
+        [
+          {
+            "node": "Create sc_turns",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run from the build tools": {
+      "main": [
+        [
+          {
+            "node": "Create sc_turns",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create sc_turns": {
+      "main": [
+        [
+          {
+            "node": "Create sc_handoffs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create sc_handoffs": {
+      "main": [
+        [
+          {
+            "node": "Create sc_kb",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create sc_kb": {
+      "main": [
+        [
+          {
+            "node": "Create sc_outbox",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create sc_outbox": {
+      "main": [
+        [
+          {
+            "node": "Create sc_seen",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create sc_seen": {
+      "main": [
+        [
+          {
+            "node": "Remove old sc_kb rows of leserables (01)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Remove old sc_kb rows of leserables (01)": {
+      "main": [
+        [
+          {
+            "node": "Demo sc_kb rows of leserables (01)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Demo sc_kb rows of leserables (01)": {
+      "main": [
+        [
+          {
+            "node": "Fill sc_kb for leserables (01)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fill sc_kb for leserables (01)": {
+      "main": [
+        [
+          {
+            "node": "Done",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/Toronto"
+  }
+}

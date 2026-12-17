@@ -1,0 +1,743 @@
+{
+  "name": "Giving Tuesday texts, guarded",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "Texts your Giving Tuesday supporters (December 1) who said yes to texts, at the right hour in their time zone, and only once the toll-free number is approved. STOP replies go straight back to HubSpot.\n\nMVP, not connected yet",
+        "height": 130,
+        "width": 400
+      },
+      "id": "178cdd4e-a7b7-4483-b17f-c4e330f22c3d",
+      "name": "What this does",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        180,
+        40
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Box 1. Check the number first\n**n8n · every 20 min on the day**\n- texts only if approved\n- else keyword plan only",
+        "height": 420,
+        "width": 1000,
+        "color": 1
+      },
+      "id": "6b5b190d-9b35-49c8-b9d6-0880a0bed6bc",
+      "name": "Box 1. Check the number first",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -80,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Box 2. Pick who is due a text\n**HubSpot and n8n · each run**\n- said yes to texts only\n- 10 am to 7 pm their time\n- two fixed texts, STOP",
+        "height": 400,
+        "width": 540,
+        "color": 1
+      },
+      "id": "71d8fa66-8a90-45bc-9ce0-aee5759a4ac7",
+      "name": "Box 2. Pick who is due a text",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        960,
+        500
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Box 3. Claim, then send\n**HubSpot and Twilio · each supporter**\n- claimed before sending\n- 3 texts a second\n- no mobile, call instead",
+        "height": 560,
+        "width": 1080,
+        "color": 1
+      },
+      "id": "1e0ca6ab-4151-4227-a4fe-a307a14b7b96",
+      "name": "Box 3. Claim, then send",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1540,
+        440
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Box 4. Log what happened\n**Twilio and HubSpot · each delivery report**\n- delivered or failed\n- kept apart from replies",
+        "height": 400,
+        "width": 640,
+        "color": 1
+      },
+      "id": "02edbe55-c447-45ba-8eef-e5b132c75712",
+      "name": "Box 4. Log what happened",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -80,
+        1140
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Box 5. Hear STOP and replies\n**Twilio and n8n · each reply**\n- STOP back to HubSpot\n- questions to a person",
+        "height": 560,
+        "width": 1120,
+        "color": 1
+      },
+      "id": "7110a3b3-6d97-4d6e-9610-82119e3d5c0c",
+      "name": "Box 5. Hear STOP and replies",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        700,
+        1100
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## THE USUAL WAY\n**One blast from the CRM**\n- number not yet approved\n- STOP stays in Twilio\n\nNot this build: shown so the trap has a place on the canvas.",
+        "height": 300,
+        "width": 520,
+        "color": 7
+      },
+      "id": "a3a84bc7-ab9b-42d0-833e-8675de462dd2",
+      "name": "The usual way",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1900,
+        1140
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "*/20 * 1,2 12 *"
+            }
+          ]
+        }
+      },
+      "id": "691e033a-82ed-4e38-b324-04b55b67f104",
+      "name": "Every 20 min on Giving Tuesday",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        480
+      ],
+      "notes": "Reruns are safe: everyone texted is already claimed",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://messaging.twilio.com/v1/Tollfree/Verifications",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "TollfreePhoneNumberSid",
+              "value": "PN_YOUR_TOLLFREE_SID"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "a5c12882-6049-43dc-b084-2fa5ec882c3f",
+      "name": "Is the toll-free number approved?",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        260,
+        480
+      ],
+      "notes": "Carriers block unverified numbers: ask Twilio before any send",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "ce9ce686-f02e-4408-9433-7fda4a3fc44f",
+              "leftValue": "={{ $json.verifications[0].status }}",
+              "rightValue": "TWILIO_APPROVED",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "b8404b39-0106-4bfc-b4ab-ed2bee648097",
+      "name": "Approved by Twilio?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        520,
+        480
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "send",
+        "sendTo": "giving@YOURDOMAIN.org",
+        "subject": "Giving Tuesday texts on hold: number not approved yet",
+        "emailType": "text",
+        "message": "=Twilio says the toll-free number is \"{{ $json.verifications[0].status }}\". No texts went out this run. The text-to-donate keyword in the email, on social and in call scripts is carrying today.",
+        "options": {}
+      },
+      "id": "5811f7c7-6a00-481d-9fb8-38bf27833c8e",
+      "name": "Email the team: keyword plan only",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        760,
+        380
+      ],
+      "notes": "Not approved: nothing sends, the keyword carries the day",
+      "notesInFlow": true,
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "resource": "contact",
+        "operation": "search",
+        "returnAll": true,
+        "filterGroupsUi": {
+          "filterGroupsValues": [
+            {
+              "filtersUi": {
+                "filterValues": [
+                  {
+                    "propertyName": "gt26_list",
+                    "operator": "EQ",
+                    "value": "true"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "additionalFields": {
+          "properties": [
+            "firstname",
+            "mobilephone",
+            "hs_timezone",
+            "text_consent",
+            "gt26_text_status",
+            "gt26_gave"
+          ]
+        }
+      },
+      "id": "11e81af7-86d3-41d6-80aa-120ed171d1f3",
+      "name": "Pull Giving Tuesday list from HubSpot",
+      "type": "n8n-nodes-base.hubspot",
+      "typeVersion": 2,
+      "position": [
+        1020,
+        700
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Who is due a text right now, and which one. Fixed, reviewed wording only.\nconst ORG = 'YOUR NONPROFIT';                       // the name carriers approved\nconst LINK = 'https://give.YOURDOMAIN.org/gt26';     // own domain: can be repointed if the page fails\nconst MAX_PER_RUN = 3000;                            // 3 a second for 20 minutes is 3,600\nconst DAY = '2026-12-01';\nconst now = new Date();\nconst TEXT = {\n  launch: (f, l) => `${ORG}: Hi ${f}, today is Giving Tuesday. Your gift keeps our winter programs running: ${l} Reply STOP to opt out`,\n  last:   (f, l) => `${ORG}: Hi ${f}, a few hours left of Giving Tuesday. Every gift counts tonight: ${l} Reply STOP to opt out`,\n};\nconst tzName = (raw) => String(raw || 'america_slash_new_york').split('_slash_')\n  .map(s => s.split('_').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join('_')).join('/');\nconst out = [];\nfor (const item of $input.all()) {\n  const p = item.json.properties || {};\n  const status = p.gt26_text_status || '';\n  if (p.text_consent !== 'yes') continue;            // recorded opt-ins only\n  if (status.startsWith('sending_') || status === 'call_instead') continue;   // already claimed\n  let tz = tzName(p.hs_timezone), hour, day;\n  try {\n    hour = Number(now.toLocaleString('en-US', { timeZone: tz, hour: 'numeric', hourCycle: 'h23' }));\n    day = now.toLocaleDateString('en-CA', { timeZone: tz });\n  } catch (e) { tz = 'America/New_York'; hour = Number(now.toLocaleString('en-US', { timeZone: tz, hour: 'numeric', hourCycle: 'h23' })); day = now.toLocaleDateString('en-CA', { timeZone: tz }); }\n  if (day !== DAY) continue;\n  let stage = null;\n  if (hour >= 10 && hour < 16 && status === '') stage = 'launch';\n  if (hour >= 17 && hour < 19 && status === 'sent_launch' && p.gt26_gave !== 'true') stage = 'last';\n  if (!stage) continue;                              // outside 10 a.m. to 7 p.m. local, or nothing due\n  const digits = String(p.mobilephone || '').replace(/\\D/g, '');\n  const e164 = digits.length === 10 ? '+1' + digits : (digits.length === 11 && digits[0] === '1' ? '+' + digits : '');\n  const first = String(p.firstname || 'friend').trim().split(' ')[0];\n  const id = item.json.id;\n  const link = `${LINK}?s=${id}-${stage}&utm_source=sms&utm_campaign=gt26`;\n  out.push({ json: {\n    contact_id: id, first_name: first, phone_e164: e164, stage,\n    textable: e164 !== '',\n    claim_status: e164 ? `sending_${stage}` : 'call_instead',\n    body: TEXT[stage](first, link),\n    raw_phone: p.mobilephone || '(none)', tz,\n  }});\n  if (out.length >= MAX_PER_RUN) break;\n}\nreturn out;"
+      },
+      "id": "2a1cf8e1-910c-436f-9569-d42929803241",
+      "name": "Pick who is due now",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1280,
+        700
+      ],
+      "notes": "Opt-ins only, 10 a.m. to 7 p.m. their time, two fixed texts with STOP",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "method": "PATCH",
+        "url": "=https://api.hubapi.com/crm/v3/objects/contacts/{{ $json.contact_id }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ properties: { gt26_text_status: $json.claim_status } }) }}",
+        "options": {}
+      },
+      "id": "21033c35-e396-4306-9d12-5fb6d30be512",
+      "name": "Claim them in HubSpot first",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1600,
+        700
+      ],
+      "notes": "Claimed before sending: a retry or second run skips them",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "06b01664-cd92-4538-bfeb-8562d28a5529",
+              "leftValue": "={{ $('Pick who is due now').item.json.textable }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "52fadcaa-cb56-4205-a830-615e629dd6e8",
+      "name": "Has a textable mobile?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1860,
+        700
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "send",
+        "sendTo": "callcenter@YOURDOMAIN.org",
+        "subject": "Giving Tuesday: supporters to call instead of text",
+        "emailType": "text",
+        "message": "=These supporters said yes to texts but have no usable mobile number. Please call or email them today:\n\n{{ $('Pick who is due now').all().filter(i => !i.json.textable).map(i => i.json.first_name + ' (HubSpot ' + i.json.contact_id + '), number on file: ' + i.json.raw_phone).join('\\n') }}",
+        "options": {}
+      },
+      "id": "feae05b8-971c-42ea-8530-6b0b681bba35",
+      "name": "Email the call centre who to phone",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        2120,
+        580
+      ],
+      "notes": "Said yes to texts but no usable mobile: phone them instead",
+      "notesInFlow": true,
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.twilio.com/2010-04-01/Accounts/YOUR_ACCOUNT_SID/Messages.json",
+        "sendBody": true,
+        "contentType": "form-urlencoded",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "To",
+              "value": "={{ $('Pick who is due now').item.json.phone_e164 }}"
+            },
+            {
+              "name": "MessagingServiceSid",
+              "value": "MG_YOUR_SERVICE_SID"
+            },
+            {
+              "name": "Body",
+              "value": "={{ $('Pick who is due now').item.json.body }}"
+            },
+            {
+              "name": "StatusCallback",
+              "value": "=https://YOUR-N8N-HOST/webhook/gt26-delivery?contact={{ $('Pick who is due now').item.json.contact_id }}&stage={{ $('Pick who is due now').item.json.stage }}"
+            }
+          ]
+        },
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 3,
+              "batchInterval": 1000
+            }
+          }
+        }
+      },
+      "id": "b3c976cf-7ac4-4f4a-86c0-19288667cb3a",
+      "name": "Send through the toll-free number",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2120,
+        820
+      ],
+      "notes": "3 a second: the toll-free speed limit, so nothing queues and expires",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "method": "PATCH",
+        "url": "=https://api.hubapi.com/crm/v3/objects/contacts/{{ $('Pick who is due now').item.json.contact_id }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ properties: { gt26_text_status: 'sent_' + $('Pick who is due now').item.json.stage, gt26_message_sid: $json.sid } }) }}",
+        "options": {}
+      },
+      "id": "83ce0be0-a32f-441e-ae59-9f21bc83cd6a",
+      "name": "Mark sent, with the message ID",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2380,
+        820
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "gt26-replies",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "108eb597-e377-4ac9-ba37-9565e62573fd",
+      "name": "Supporter replies (Twilio)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        760,
+        1400
+      ],
+      "notes": "Replies only: delivery news has its own address below",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "ce818550-c8c0-4286-8c21-3ba680100df0",
+              "leftValue": "={{ String($json.body.Body || '').trim() }}",
+              "rightValue": "^(stop|stopall|unsubscribe|cancel|end|quit|revoke|optout|remove me|no more)\\b",
+              "operator": {
+                "type": "string",
+                "operation": "regex"
+              }
+            },
+            {
+              "id": "60c11849-6ac2-4a20-925b-0cce6db3ce6d",
+              "leftValue": "={{ $json.body.OptOutType }}",
+              "rightValue": "STOP",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "id": "2b3072f8-b297-4be8-aba2-362539fcd780",
+      "name": "Is it a STOP?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1020,
+        1400
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "contact",
+        "operation": "search",
+        "returnAll": false,
+        "limit": 5,
+        "filterGroupsUi": {
+          "filterGroupsValues": [
+            {
+              "filtersUi": {
+                "filterValues": [
+                  {
+                    "propertyName": "mobilephone",
+                    "operator": "EQ",
+                    "value": "={{ $json.body.From }}"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "additionalFields": {
+          "properties": [
+            "firstname",
+            "mobilephone"
+          ]
+        }
+      },
+      "id": "c4a8c5e6-c5a3-4586-950a-a537397368e8",
+      "name": "Find them in HubSpot by mobile",
+      "type": "n8n-nodes-base.hubspot",
+      "typeVersion": 2,
+      "position": [
+        1280,
+        1520
+      ]
+    },
+    {
+      "parameters": {
+        "method": "PATCH",
+        "url": "=https://api.hubapi.com/crm/v3/objects/contacts/{{ $json.id }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ properties: { text_consent: 'no', text_opt_out_date: $now.toISODate() } }) }}",
+        "options": {}
+      },
+      "id": "98bb2c9e-481e-46e9-9416-1c5b2b0bc586",
+      "name": "Record the opt-out in HubSpot",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1540,
+        1520
+      ],
+      "notes": "STOP written back at once: never texted again from the next list",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "send",
+        "sendTo": "callcenter@YOURDOMAIN.org",
+        "subject": "=Giving Tuesday text reply from {{ $json.body.From }}",
+        "emailType": "text",
+        "message": "={{ $json.body.From }} wrote: \"{{ $json.body.Body }}\". Please answer from the Twilio inbox today.",
+        "options": {}
+      },
+      "id": "670775c3-d3de-4dce-b2e4-6a14e65ef29a",
+      "name": "Email the reply to the call centre",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1280,
+        1300
+      ],
+      "notes": "Questions get a person, not silence",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "gt26-delivery",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "01e99de5-7609-47d3-b5e6-aa92c3cae78a",
+      "name": "Delivery news (Twilio)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        1360
+      ]
+    },
+    {
+      "parameters": {
+        "method": "PATCH",
+        "url": "=https://api.hubapi.com/crm/v3/objects/contacts/{{ $json.query.contact }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ properties: { gt26_delivery: $json.query.stage + ': ' + $json.body.MessageStatus + ($json.body.ErrorCode ? ' (' + $json.body.ErrorCode + ')' : '') } }) }}",
+        "options": {}
+      },
+      "id": "de3b3205-cd62-480c-af8d-06f432561966",
+      "name": "Log delivery on the contact",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        260,
+        1360
+      ],
+      "notes": "Failed numbers show on the contact, ready for the call list",
+      "notesInFlow": true
+    }
+  ],
+  "connections": {
+    "Every 20 min on Giving Tuesday": {
+      "main": [
+        [
+          {
+            "node": "Is the toll-free number approved?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is the toll-free number approved?": {
+      "main": [
+        [
+          {
+            "node": "Approved by Twilio?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Approved by Twilio?": {
+      "main": [
+        [
+          {
+            "node": "Pull Giving Tuesday list from HubSpot",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Email the team: keyword plan only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pull Giving Tuesday list from HubSpot": {
+      "main": [
+        [
+          {
+            "node": "Pick who is due now",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pick who is due now": {
+      "main": [
+        [
+          {
+            "node": "Claim them in HubSpot first",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Claim them in HubSpot first": {
+      "main": [
+        [
+          {
+            "node": "Has a textable mobile?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Has a textable mobile?": {
+      "main": [
+        [
+          {
+            "node": "Send through the toll-free number",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Email the call centre who to phone",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send through the toll-free number": {
+      "main": [
+        [
+          {
+            "node": "Mark sent, with the message ID",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Supporter replies (Twilio)": {
+      "main": [
+        [
+          {
+            "node": "Is it a STOP?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is it a STOP?": {
+      "main": [
+        [
+          {
+            "node": "Find them in HubSpot by mobile",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Email the reply to the call centre",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find them in HubSpot by mobile": {
+      "main": [
+        [
+          {
+            "node": "Record the opt-out in HubSpot",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Delivery news (Twilio)": {
+      "main": [
+        [
+          {
+            "node": "Log delivery on the contact",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
