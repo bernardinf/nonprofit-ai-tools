@@ -17,7 +17,7 @@ These are the rules my automations follow, for nonprofits and other small organi
 
 ## Information about people
 
-8. **Each tool sees only what its task needs.** A task that does not need to know who the person is should not be told. Names and contact details are removed before a model is called and put back after, by steps that involve no AI (see [the privacy gateway](privacy-gateway.md)).
+8. **Each tool sees only what its task needs.** A task that does not need to know who the person is should not be told. Names and contact details are removed before a model is called and put back after, by steps that involve no AI.
 9. **Consent is checked on every send.** Before any message goes to a person, the tool reads whether they agreed to that channel. An opt-out is recorded where every tool will see it, at once.
 10. **Calendars and logs carry as little as possible.** Initials or record numbers instead of names; never a diagnosis or a reason for a visit. Logs record what was done and which fields were used, never the values.
 11. **Data stays in the organization's accounts.** Tools run in the organization's own accounts (its Google Workspace or Microsoft 365, its own workflow server), not in the builder's. Workflow platforms keep a copy of every run by default: turn that off, or keep it only as long as the organization's policy allows.

@@ -22,7 +22,6 @@ The website answer bot, the giving-day workflow, the building rules and the rese
 | [`workflows/giving-day-texts/`](workflows/giving-day-texts/) | An n8n workflow that texts supporters on a giving day, built around consent: only people who said yes, at a decent hour, never twice, and STOP honoured at once. |
 | [`docs/building-rules.md`](docs/building-rules.md) | The rules these tools follow: people stay in charge, rules come before AI, each tool sees only what its task needs, and tools stay small enough to maintain. |
 | [`docs/research-notes/`](docs/research-notes/) | What research found before four automations were built: the options, what goes wrong, and the sources. |
-| [`docs/privacy-gateway.md`](docs/privacy-gateway.md) | A design, not yet built: a gateway that lets an application use a low-cost cloud model without the model seeing who the people are. |
 
 ## How to use it
 
