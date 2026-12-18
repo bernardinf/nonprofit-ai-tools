@@ -6,9 +6,7 @@ Tools, automations and Claude Code skills I have built for nonprofits and other 
 
 I built them as a researcher, a teacher and a consultant.
 
-The onboarding kit, the redaction tool and the skills come from a pilot course I ran in fall 2026 at the Centre for Human Flourishing, Concordia University (Montreal), funded by the Social Sciences and Humanities Research Council of Canada, with research ethics board clearance. Eight professionals from nonprofits in two provinces took part; five completed the course, and four now use tools they built in their daily work. These files are published as the participants received them.
-
-The website answer bot, the giving-day workflow, the building rules and the research notes come from the automations I build for organizations through my consultancy, Sea Otter Works, adapted here for nonprofits.
+The onboarding kit, the redaction tool and the skills come from a pilot course I ran in fall 2026 at the Centre for Human Flourishing, Concordia University (Montreal), funded by the Social Sciences and Humanities Research Council of Canada, with research ethics board clearance. The website answer bot, the giving-day workflow, the building rules and the research notes come from the automations I build for organizations through my consultancy, Sea Otter Works, adapted here for nonprofits.
 
 ## What is here
 
