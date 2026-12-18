@@ -46,7 +46,8 @@ what these already answer.
 3. Say in two or three plain lines how this goes: about ten questions, one at a
 time; "I don't know" and "not yet" are good answers and will be written down as
 such; at the end a file is written and nothing is built yet.
-4. Interview, one question per message, never a list. Wait for each answer.
+4. Interview, one question per message, about one thing, never a list. Wait for each
+answer.
 - Ask what the person has not decided, not the obvious. Follow up where an answer is
 vague. Use their words for things once you know them.
 - Continue until you both have a clear idea of what is being built and how it will
@@ -86,10 +87,13 @@ the page cannot be read, follow what is under "How a skill is written" below and
 say the page could not be read.
 4. Write .claude/skills/NAME/SKILL.md from requirements.md, replacing what the file
 holds now, so that the skill does what the requirements say, and does nothing they
-say it must never do or do not allow. Where something is not in the requirements and
-the skill needs it, ask the person; do not assume. Keep requirements.md as it is.
+say it must never do or do not allow. Before writing, list what the skill needs that
+the requirements do not settle, edge cases included (a missing value, an unexpected
+one), and ask about each, one at a time; do not assume. Keep requirements.md as it is.
 5. Say in a few plain lines what the skill now has (the description, the steps, the
-rules, the check at the end) and anything you asked about. Then: start a new session
+rules, the check at the end). List the questions asked in this sitting with the
+person's answers, and suggest they add them to requirements.md by hand, so the file
+stays the whole record of what they decided. Then: start a new session
 so Claude picks up the new skill, run it once on a real example (/NAME and a file
 name, or as the requirements say), and read the result against requirements.md.
 After that run, /build-skill NAME explain walks through it.
