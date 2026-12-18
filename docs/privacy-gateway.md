@@ -1,6 +1,6 @@
 # The privacy gateway (design)
 
-*Status: design, not yet built. It will be released as code and as n8n and Make workflows.*
+*Status: design, not yet built.*
 
 ## The problem
 

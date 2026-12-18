@@ -13,7 +13,7 @@ The bot is a working n8n workflow, written by a small Python file from a shared 
 - **It says it is an AI** in its first message.
 - **Every turn is saved,** with what the model wanted to say when it was blocked, so someone can review the chats.
 
-These rules, and the others the Blueprint follows, are in [`docs/building-rules.md`](../../docs/building-rules.md).
+These rules, and the others the tools here follow, are in [`docs/building-rules.md`](../../docs/building-rules.md).
 
 ## What is here
 

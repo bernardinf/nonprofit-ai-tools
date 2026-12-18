@@ -1,12 +1,10 @@
-# The Mission-Driven Building Blueprint
+# AI tools and automations for nonprofits
 
-Open tools, ways of working together and practical lessons that take the staff of small nonprofits from using AI to building with it. They build first for their own work. Then, with the people they serve, they build applications that improve those people's lives.
-
-Most local nonprofits have no IT department. Their staff can now build with AI in plain language, but getting started is hard: the technical, the relational and the ethical sides of building are rarely tackled together. This repository gathers the pieces that let non-technical people start safely, and it will grow as the Blueprint does.
+Tools, automations and Claude Code skills I have built for nonprofits and other small organizations. Each answers a need I met in that work: keeping clients' files out of reach of AI, taking names out of documents before they are shared, answering a website's visitors without inventing anything, texting supporters only with their consent. They are published so that others can use them, see how they work, and adapt them.
 
 ## Where it comes from
 
-These are tools and automations I have built for nonprofits and other small organizations, in my work as a researcher, a teacher and a consultant.
+I built them as a researcher, a teacher and a consultant.
 
 The onboarding kit, the redaction tool and the skills come from a pilot course I ran in fall 2026 at the Centre for Human Flourishing, Concordia University (Montreal), funded by the Social Sciences and Humanities Research Council of Canada, with research ethics board clearance. Eight professionals from nonprofits in two provinces took part; five completed the course, and four now use tools they built in their daily work. These files are published as the participants received them.
 
@@ -24,7 +22,7 @@ The website answer bot, the giving-day workflow, the building rules and the rese
 | [`workflows/giving-day-texts/`](workflows/giving-day-texts/) | An n8n workflow that texts supporters on a giving day, built around consent: only people who said yes, at a decent hour, never twice, and STOP honoured at once. |
 | [`docs/building-rules.md`](docs/building-rules.md) | The rules these tools follow: people stay in charge, rules come before AI, each tool sees only what its task needs, and tools stay small enough to maintain. |
 | [`docs/research-notes/`](docs/research-notes/) | What research found before four automations were built: the options, what goes wrong, and the sources. |
-| [`docs/privacy-gateway.md`](docs/privacy-gateway.md) | The design of the next piece: a gateway that lets an application use a low-cost cloud model without the model seeing who the people are. |
+| [`docs/privacy-gateway.md`](docs/privacy-gateway.md) | A design, not yet built: a gateway that lets an application use a low-cost cloud model without the model seeing who the people are. |
 
 ## How to use it
 
@@ -44,14 +42,6 @@ These are working tools, not finished products.
 - The setup keeps the AI away from files on the computer. It does nothing for services connected to an AI account, such as a Google Drive.
 - The skills were written for Claude Code. They are plain instructions and can be adapted to other assistants.
 - The giving-day workflow has not been run against a real texting account, and it follows United States texting rules.
-
-## What comes next
-
-- The course, revised from the pilot: sixteen weeks in four stages, from using AI, to building skills a teammate can use, to linking skills into workflows, to sensitive work and the organization's AI policy.
-- More templates to build and deploy applications, without an engineer.
-- The privacy gateway, as code and as n8n and Make workflows.
-- Lessons for building applications with the people an organization serves, and checks to run before an application is released.
-- Guides on what low-cost and local models can and cannot do.
 
 ## Licence
 
